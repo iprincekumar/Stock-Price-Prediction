@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction & Forecast</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <video autoplay muted loop id="myVideo">
+        <source src="/static/bg.mp4" type="video/mp4">
+    </video>
+    <div class="main">
+        <h1>Welcome to Our Stocks Web-App</h1>
+        <div class="trapdoor">
+            <div class="top door"></div>
+            <div class="bottom door"></div>
+            <div class="container">
+                <button id="getStarted" class="launch-btn">Get Started</button>
+                <div class="rocket" id="rocket"></div>
+                <div class="preloader" id="preloader">
+                    <div class="loader"></div>
+                    <p>Preparing Your Next Trends...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("getStarted").addEventListener("click", function() {
+            let rocket = document.getElementById("rocket");
+            let preloader = document.getElementById("preloader");
+
+            // Start rocket animation
+            rocket.classList.add("launch-animation");
+
+            // Display preloader after rocket launch
+            setTimeout(function() {
+                rocket.style.display = "none";
+                preloader.style.display = "flex"; // Show preloader
+            }, 2000); // After rocket goes off-screen
+
+            // Redirect to next page after preloader animation
+            setTimeout(function() {
+                window.location.href = "inde1.html"; // Flask route to serve inde1.html
+            }, 4000); // 2 seconds after showing preloader
+        });
+    </script>
+</body>
+</html>
